@@ -1,6 +1,6 @@
 import './styles.css'
-import getWeatherData from '@services/weatherService'
-import { createWeatherCardDOM, showLoader } from '@components/weatherCard'
+import { getWeatherData, getWeatherBackground } from '@services/weatherService'
+import { createWeatherCardDOM, createBackgroundDOM, showLoader } from '@components/weatherCard'
 
 const container = document.querySelector('.container')
 const form = document.querySelector('.details')
@@ -33,6 +33,8 @@ async function handleSubmit(e) {
   }
   showLoader(container)
   const data = await getWeatherData(location.value.trim())
+  const gif = await getWeatherBackground(data.weather.description)
+  createBackgroundDOM({ container, gifImage: gif.data.images.original })
   createWeatherCardDOM({ container, data })
   form.reset()
 }
@@ -58,4 +60,5 @@ init()
 
 // TODO: toggle displaying the data in Fahrenheit or Celsius
 // TODO: algolia search for a specific location
-// TODO: change the look of the page based on the data, maybe by changing the color of the background or by adding images that describe the weather. (You could even use the Giphy API to find appropriate weather-related gifs and display them)
+
+// TODO: bathing

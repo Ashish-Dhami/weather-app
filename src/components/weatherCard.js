@@ -78,3 +78,10 @@ export function createWeatherCardDOM({ loading = false, container, data }) {
 export function showLoader(container) {
   createWeatherCardDOM({ loading: true, container })
 }
+
+export function createBackgroundDOM({ container, gifImage }) {
+  container.style.backgroundImage = `url("${gifImage.url}")`
+  container.style.backgroundRepeat = 'no-repeat'
+  container.style.backgroundSize = 'cover'
+  container.style.backgroundPosition = 'center'
+}

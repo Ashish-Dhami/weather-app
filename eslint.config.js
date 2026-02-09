@@ -25,5 +25,12 @@ export default [
       'no-param-reassign': ['error', { props: false }],
       'no-console': ['error', { allow: ['error'] }],
     },
+    settings: {
+      'import/resolver': {
+        webpack: {
+          config: 'webpack.config.js',
+        },
+      },
+    },
   },
 ]
