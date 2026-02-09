@@ -1,6 +1,7 @@
 import './styles.css'
-import { getWeatherData, getWeatherBackground } from '@services/weatherService'
-import { createWeatherCardDOM, createBackgroundDOM, showLoader } from '@components/weatherCard'
+import { getWeatherData, getWeatherBackground } from 'Services/weatherService'
+import { createWeatherCardDOM, createBackgroundDOM, showLoader } from 'Components/weatherCard'
+import autocompleteCities from 'Components/autocompleteCities'
 
 const container = document.querySelector('.container')
 const form = document.querySelector('.details')
@@ -35,8 +36,10 @@ async function handleSubmit(e) {
   }
   showLoader(container)
   const data = await getWeatherData(location.value.trim(), UNITS)
-  const gif = await getWeatherBackground(data.weather.description)
-  createBackgroundDOM({ container, gifImage: gif.data.images.original })
+  if (data) {
+    const gif = await getWeatherBackground(data.weather.description)
+    createBackgroundDOM({ container, gifImage: gif.data.images.original })
+  }
   createWeatherCardDOM({ container, data, UNITS })
 }
 
@@ -51,7 +54,7 @@ function init() {
       }
     })
   })
-
+  autocompleteCities(location.id, handleSubmit)
   form.addEventListener('submit', handleSubmit)
   toggleUnits.addEventListener('click', (e) => {
     if (e.target && e.target.matches('input[type="radio"]')) {
@@ -66,7 +69,3 @@ function init() {
 }
 
 init()
-
-// TODO: algolia search for a specific location
-
-// TODO: bathing

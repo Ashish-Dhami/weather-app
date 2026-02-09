@@ -1,6 +1,6 @@
-import locationSVG from '_location-pin-svgrepo-com.svg'
-import windSVG from '_wind-2-svgrepo-com.svg'
-import humiditySVG from '_humidity-svgrepo-com.svg'
+import locationSVG from 'Assets/location-pin-svgrepo-com.svg'
+import windSVG from 'Assets/wind-2-svgrepo-com.svg'
+import humiditySVG from 'Assets/humidity-svgrepo-com.svg'
 import * as styles from './weatherCard.module.css'
 
 const div = document.createElement('div')

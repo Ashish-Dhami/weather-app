@@ -11,8 +11,9 @@ export default (_, argv) => ({
   },
   resolve: {
     alias: {
-      '@*': path.resolve(import.meta.dirname, 'src/*'),
-      '_*': path.resolve(import.meta.dirname, 'assets/*'),
+      Assets: path.resolve(import.meta.dirname, 'assets'),
+      Components: path.resolve(import.meta.dirname, 'src/components'),
+      Services: path.resolve(import.meta.dirname, 'src/services'),
     },
     extensions: ['.js', '...'],
     mainFiles: ['index'],
