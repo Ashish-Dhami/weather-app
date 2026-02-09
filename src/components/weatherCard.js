@@ -8,7 +8,7 @@ const p = document.createElement('p')
 const span = document.createElement('span')
 const img = document.createElement('img')
 
-export function createWeatherCardDOM({ loading = false, container, data }) {
+export function createWeatherCardDOM({ loading = false, container, data, UNITS }) {
   container.textContent = ''
 
   const weatherCard = div.cloneNode()
@@ -54,12 +54,12 @@ export function createWeatherCardDOM({ loading = false, container, data }) {
 
     locationIcon.src = locationSVG
     locationName.textContent = data.name
-    actualTemp.textContent = `${Math.round(data.main.temp)}°C`
-    feelsLike.textContent = `Feels like ${Math.round(data.main.feels_like)}°C`
+    actualTemp.textContent = `${Math.round(data.main.temp)}${UNITS === 'metric' ? '°C' : '°F'}`
+    feelsLike.textContent = `Feels like ${Math.round(data.main.feels_like)}${UNITS === 'metric' ? '°C' : '°F'}`
     main.textContent = data.weather.main
     mainIcon.src = data.weather.icon
     mainIconLarge.src = data.weather.icon
-    windSpeed.textContent = `${data.wind.speed} km/h`
+    windSpeed.textContent = `${data.wind.speed} ${UNITS === 'metric' ? 'm/s' : 'mph'}`
     windIcon.src = windSVG
     humidity.textContent = `${data.main.humidity}% humidity`
     humidityIcon.src = humiditySVG

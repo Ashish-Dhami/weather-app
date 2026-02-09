@@ -6,6 +6,8 @@ const container = document.querySelector('.container')
 const form = document.querySelector('.details')
 const location = document.getElementById('location')
 const locationError = document.querySelector('#location + span.error')
+const toggleUnits = document.querySelector('.units')
+let UNITS = 'metric'
 
 const fields = [
   {
@@ -32,11 +34,10 @@ async function handleSubmit(e) {
     return
   }
   showLoader(container)
-  const data = await getWeatherData(location.value.trim())
+  const data = await getWeatherData(location.value.trim(), UNITS)
   const gif = await getWeatherBackground(data.weather.description)
   createBackgroundDOM({ container, gifImage: gif.data.images.original })
-  createWeatherCardDOM({ container, data })
-  form.reset()
+  createWeatherCardDOM({ container, data, UNITS })
 }
 
 function init() {
@@ -52,13 +53,20 @@ function init() {
   })
 
   form.addEventListener('submit', handleSubmit)
+  toggleUnits.addEventListener('click', (e) => {
+    if (e.target && e.target.matches('input[type="radio"]')) {
+      if (e.target.value !== UNITS) {
+        UNITS = e.target.value
+        handleSubmit()
+      }
+    }
+  })
   location.value = 'London'
   handleSubmit()
 }
 
 init()
 
-// TODO: toggle displaying the data in Fahrenheit or Celsius
 // TODO: algolia search for a specific location
 
 // TODO: bathing

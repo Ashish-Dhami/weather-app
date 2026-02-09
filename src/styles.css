@@ -49,6 +49,11 @@ h1 {
   position: relative;
 }
 
+label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 .input {
   padding: 10px 12px;
   border-radius: 4px;
@@ -76,4 +81,10 @@ h1 {
   display: block;
   color: rgb(255 0 0 / 80%);
   font-size: 0.8rem;
+}
+
+.units {
+  display: flex;
+  gap: 16px;
+  align-items: center;
 }

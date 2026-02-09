@@ -1,10 +1,10 @@
 const API_KEY = '7c19479f21a089bc2821f199dacb7a19'
 const GIPHY_KEY = 'bb2006d9d3454578be1a99cfad65913d'
 
-export async function getWeatherData(city) {
+export async function getWeatherData(city, units='metric') {
   let weatherData
   try {
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=${units}`
     const res = await fetch(url)
     if (!res.ok) throw new Error(`Response status: ${res.status}`)
     const { name, main, weather, wind } = await res.json()
